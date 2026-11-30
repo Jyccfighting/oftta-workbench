@@ -1,0 +1,55 @@
+@charset "UTF-8";
+
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", "Microsoft YaHei UI", "Noto Sans CJK SC", sans-serif;
+  color: #151c2b;
+  background: #f2f5fa;
+  --paper: #fff;
+  --ink: #151c2b;
+  --muted: #5b6474;
+  --line: #dfe6f1;
+  --accent: #2447eb;
+  --accent-dark: #1936bf;
+  --accent-soft: #e9eeff;
+  --positive: #116a50;
+  --negative: #a23920;
+  --mono: "Cascadia Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+body { margin: 0; min-width: 320px; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button, select, input[type="number"] {
+  border: 1px solid #cbcfd6;
+  border-radius: 8px;
+  background: var(--paper);
+  min-height: 38px;
+  padding: 7px 11px;
+}
+button { font-weight: 650; }
+button:hover:not(:disabled) { background: #f0f3ff; border-color: #9eaff9; }
+button:disabled, input:disabled, select:disabled { opacity: .48; cursor: not-allowed; }
+button.primary { color: white; border-color: var(--accent); background: var(--accent); }
+button.primary:hover:not(:disabled) { color: white; border-color: var(--accent-dark); background: var(--accent-dark); }
+button.quiet { border-color: transparent; color: var(--accent-dark); background: transparent; }
+:focus-visible { outline: 3px solid #7a92ff; outline-offset: 3px; }
+input[type="checkbox"] { accent-color: var(--accent); width: 14px; height: 14px; margin: 0; }
+h1, h2, h3, p { margin: 0; }
+h2 { font-size: 20px; letter-spacing: -.025em; }
+h3 { font-size: 15px; }
+small { color: var(--muted); }
+fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+select, input[type="number"] { min-width: 0; max-width: 100%; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; }
+th, td { padding: 11px 12px; border-bottom: 1px solid #e9ebed; text-align: left; }
+thead th { color: var(--muted); font-size: 12px; font-weight: 650; background: #f5f6fa; white-space: nowrap; }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th { font-weight: 700; }
+svg text { font: 11px "Segoe UI", "Microsoft YaHei UI", sans-serif; fill: #667084; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.scroll { overflow: auto; }
+.notice { padding: 11px 14px; margin: 0 0 16px; border-left: 3px solid var(--negative); background: #fff0e8; color: #843017; font-size: 14px; overflow-wrap: anywhere; }
