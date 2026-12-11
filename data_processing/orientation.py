@@ -59,35 +59,50 @@ def standing_calibration_indices(labels, count):
     raise ValueError(f"No consecutive UCI-HAR standing calibration segment with {count} windows.")
 
 
+def standing_calibration_split(labels, count):
+    start = standing_calibration_indices(labels, count)
+    stop = start + count
+    # The 50% overlap makes the adjacent windows share readings with calibration.
+    first, after = max(0, start - 1), min(len(labels), stop + 1)
+    test = list(range(first)) + list(range(after, len(labels)))
+    if not test:
+        raise ValueError("The orientation calibration segment leaves no test windows.")
+    return slice(start, stop), test
+
+
+def calibration_rotations(calibration, reference, degrees, axis_name):
+    """Build the synthetic perturbation and a correction from the rotated reference segment."""
+    original = gravity_direction(calibration)
+    axis = original if axis_name == "yaw" else perpendicular_axis(original)
+    angle = math.radians(degrees)
+    injected = rodrigues(axis, math.sin(angle), math.cos(angle))
+    observed = gravity_direction(rotate_uci_windows(calibration, injected))
+    return injected, align_gravity(observed, reference)
+
+
 def setup_orientation_evaluation(args, source_loader, target_loader):
     """Hold out a prompted standing segment, then evaluate only the remaining windows."""
     source = source_loader.dataset
     target = target_loader.dataset
     count = args.orientation_calibration_windows
-    start = standing_calibration_indices(target.labels, count)
-    stop = start + count
-    # UCI-HAR uses 50% overlap. Adjacent windows share readings with calibration.
-    first, after = max(0, start - 1), min(len(target), stop + 1)
-    test_indices = list(range(first)) + list(range(after, len(target)))
-    if not test_indices:
-        raise ValueError("The orientation calibration segment leaves no test windows.")
-
-    calibration = torch.stack([torch.as_tensor(target[index][0]) for index in range(start, stop)])
+    calibration_slice, test_indices = standing_calibration_split(target.labels, count)
+    calibration = torch.stack([
+        torch.as_tensor(target[index][0])
+        for index in range(calibration_slice.start, calibration_slice.stop)
+    ])
     source_indices = torch.where(torch.as_tensor(source.labels).flatten() == UCI_STANDING_LABEL)[0]
     if not source_indices.numel():
         raise ValueError("The source domains have no standing reference windows.")
     source_windows = torch.stack([torch.as_tensor(source[int(index)][0]) for index in source_indices])
     reference = gravity_direction(source_windows)
-    original = gravity_direction(calibration)
-    axis = original if args.orientation_axis == "yaw" else perpendicular_axis(original)
-    angle = math.radians(args.orientation_degrees)
-    injected = rodrigues(axis, math.sin(angle), math.cos(angle))
+    injected, correction = calibration_rotations(
+        calibration, reference, args.orientation_degrees, args.orientation_axis
+    )
 
     mode = args.orientation_correction
     transform = injected
     if mode == "estimated":
-        observed = gravity_direction(rotate_uci_windows(calibration, injected))
-        transform = align_gravity(observed, reference) @ injected
+        transform = correction @ injected
     elif mode == "oracle":
         transform = injected.T @ injected
 
@@ -96,9 +111,9 @@ def setup_orientation_evaluation(args, source_loader, target_loader):
         "mode": mode,
         "injected_degrees": args.orientation_degrees,
         "axis": args.orientation_axis,
-        "calibration_start": start,
+        "calibration_start": calibration_slice.start,
         "calibration_windows": count,
-        "excluded_adjacent_windows": after - first - count,
+        "excluded_adjacent_windows": len(target) - len(test_indices) - count,
         "test_windows": len(test_indices),
         "residual_rotation_degrees": math.degrees(torch.acos(residual).item()),
     }

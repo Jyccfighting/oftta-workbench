@@ -27,6 +27,8 @@ You can get the all results in Table 4.
 
 See the [innovation notes and ablation commands](docs/oftta-innovations.md) for temporal normalization, guarded prototype updates, and sensor-fault protection.
 
+The [OFTTA workbench](docs/oftta-workbench.md) runs the original baselines and the four extensions through a local web interface or CLI. It can use the datasets and checkpoints already under `data/` and `ckpt/`.
+
 #### Supported algorithms
 We support all the TTA algorithms used in the paper. Feel free to adopt them on other types of dataset.
 

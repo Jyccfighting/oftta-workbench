@@ -1,0 +1,554 @@
+{
+  "uci": {
+    "0": {
+      "ERM": {
+        "accuracy": 0.9315000000000001,
+        "macro_f1": 0.9218000000000001
+      },
+      "BN": {
+        "accuracy": 0.9289000000000001,
+        "macro_f1": 0.9201999999999999
+      },
+      "T3A": {
+        "accuracy": 0.9462,
+        "macro_f1": 0.94
+      },
+      "TENT": {
+        "accuracy": 0.9423,
+        "macro_f1": 0.9339
+      },
+      "PL": {
+        "accuracy": 0.9384999999999999,
+        "macro_f1": 0.93
+      },
+      "SHOT": {
+        "accuracy": 0.9414,
+        "macro_f1": 0.9333
+      },
+      "SAR": {
+        "accuracy": 0.9251,
+        "macro_f1": 0.9164
+      },
+      "TAST": {
+        "accuracy": 0.9472,
+        "macro_f1": 0.941
+      },
+      "TAST-BN": {
+        "accuracy": 0.9529000000000001,
+        "macro_f1": 0.9433
+      },
+      "OFTTA": {
+        "accuracy": 0.9520000000000001,
+        "macro_f1": 0.9456
+      }
+    },
+    "1": {
+      "ERM": {
+        "accuracy": 0.851,
+        "macro_f1": 0.8233
+      },
+      "BN": {
+        "accuracy": 0.8432999999999999,
+        "macro_f1": 0.8140000000000001
+      },
+      "T3A": {
+        "accuracy": 0.8775,
+        "macro_f1": 0.8538
+      },
+      "TENT": {
+        "accuracy": 0.8477,
+        "macro_f1": 0.8170999999999999
+      },
+      "PL": {
+        "accuracy": 0.8399,
+        "macro_f1": 0.8116
+      },
+      "SHOT": {
+        "accuracy": 0.8399,
+        "macro_f1": 0.8119
+      },
+      "SAR": {
+        "accuracy": 0.8422,
+        "macro_f1": 0.8129000000000001
+      },
+      "TAST": {
+        "accuracy": 0.8819,
+        "macro_f1": 0.8606
+      },
+      "TAST-BN": {
+        "accuracy": 0.8739,
+        "macro_f1": 0.8518000000000001
+      },
+      "OFTTA": {
+        "accuracy": 0.8764,
+        "macro_f1": 0.8495999999999999
+      }
+    },
+    "2": {
+      "ERM": {
+        "accuracy": 0.9754,
+        "macro_f1": 0.9738
+      },
+      "BN": {
+        "accuracy": 0.9893000000000001,
+        "macro_f1": 0.9894
+      },
+      "T3A": {
+        "accuracy": 0.9902,
+        "macro_f1": 0.9904000000000001
+      },
+      "TENT": {
+        "accuracy": 0.9912000000000001,
+        "macro_f1": 0.9911
+      },
+      "PL": {
+        "accuracy": 0.9863,
+        "macro_f1": 0.9864
+      },
+      "SHOT": {
+        "accuracy": 0.9873000000000001,
+        "macro_f1": 0.9873999999999999
+      },
+      "SAR": {
+        "accuracy": 0.9853000000000001,
+        "macro_f1": 0.9854999999999999
+      },
+      "TAST": {
+        "accuracy": 0.9932,
+        "macro_f1": 0.9931
+      },
+      "TAST-BN": {
+        "accuracy": 0.9928,
+        "macro_f1": 0.9931
+      },
+      "OFTTA": {
+        "accuracy": 0.9883,
+        "macro_f1": 0.9884000000000001
+      }
+    },
+    "3": {
+      "ERM": {
+        "accuracy": 0.7879999999999999,
+        "macro_f1": 0.7937000000000001
+      },
+      "BN": {
+        "accuracy": 0.8306999999999999,
+        "macro_f1": 0.8294
+      },
+      "T3A": {
+        "accuracy": 0.7865000000000001,
+        "macro_f1": 0.7857999999999999
+      },
+      "TENT": {
+        "accuracy": 0.8286,
+        "macro_f1": 0.8277
+      },
+      "PL": {
+        "accuracy": 0.8286,
+        "macro_f1": 0.8275
+      },
+      "SHOT": {
+        "accuracy": 0.8306999999999999,
+        "macro_f1": 0.8295999999999999
+      },
+      "SAR": {
+        "accuracy": 0.8244,
+        "macro_f1": 0.823
+      },
+      "TAST": {
+        "accuracy": 0.8001999999999999,
+        "macro_f1": 0.7990999999999999
+      },
+      "TAST-BN": {
+        "accuracy": 0.8342,
+        "macro_f1": 0.8279000000000001
+      },
+      "OFTTA": {
+        "accuracy": 0.8349,
+        "macro_f1": 0.8344
+      }
+    },
+    "4": {
+      "ERM": {
+        "accuracy": 0.7681999999999999,
+        "macro_f1": 0.7603
+      },
+      "BN": {
+        "accuracy": 0.8598,
+        "macro_f1": 0.8601000000000001
+      },
+      "T3A": {
+        "accuracy": 0.8675,
+        "macro_f1": 0.8661
+      },
+      "TENT": {
+        "accuracy": 0.8874,
+        "macro_f1": 0.8869
+      },
+      "PL": {
+        "accuracy": 0.8631,
+        "macro_f1": 0.8633
+      },
+      "SHOT": {
+        "accuracy": 0.8643000000000001,
+        "macro_f1": 0.8644
+      },
+      "SAR": {
+        "accuracy": 0.8543000000000001,
+        "macro_f1": 0.8547
+      },
+      "TAST": {
+        "accuracy": 0.8675,
+        "macro_f1": 0.8662000000000001
+      },
+      "TAST-BN": {
+        "accuracy": 0.9031,
+        "macro_f1": 0.8979
+      },
+      "OFTTA": {
+        "accuracy": 0.9117000000000001,
+        "macro_f1": 0.9107999999999999
+      }
+    }
+  },
+  "oppo": {
+    "S1": {
+      "ERM": {
+        "accuracy": 0.8354,
+        "macro_f1": 0.7725
+      },
+      "BN": {
+        "accuracy": 0.8377,
+        "macro_f1": 0.775
+      },
+      "T3A": {
+        "accuracy": 0.8287,
+        "macro_f1": 0.7619
+      },
+      "TENT": {
+        "accuracy": 0.8344,
+        "macro_f1": 0.77
+      },
+      "PL": {
+        "accuracy": 0.8358,
+        "macro_f1": 0.7718
+      },
+      "SHOT": {
+        "accuracy": 0.8406,
+        "macro_f1": 0.7770999999999999
+      },
+      "SAR": {
+        "accuracy": 0.8371,
+        "macro_f1": 0.7737999999999999
+      },
+      "TAST": {
+        "accuracy": 0.8393,
+        "macro_f1": 0.7779
+      },
+      "TAST-BN": {
+        "accuracy": 0.8393999999999999,
+        "macro_f1": 0.7791
+      },
+      "OFTTA": {
+        "accuracy": 0.8283,
+        "macro_f1": 0.7618
+      }
+    },
+    "S2": {
+      "ERM": {
+        "accuracy": 0.7325,
+        "macro_f1": 0.6678000000000001
+      },
+      "BN": {
+        "accuracy": 0.7399,
+        "macro_f1": 0.69
+      },
+      "T3A": {
+        "accuracy": 0.7491,
+        "macro_f1": 0.7068000000000001
+      },
+      "TENT": {
+        "accuracy": 0.7475,
+        "macro_f1": 0.6989
+      },
+      "PL": {
+        "accuracy": 0.7490000000000001,
+        "macro_f1": 0.7003
+      },
+      "SHOT": {
+        "accuracy": 0.7486,
+        "macro_f1": 0.6981999999999999
+      },
+      "SAR": {
+        "accuracy": 0.7387,
+        "macro_f1": 0.6879000000000001
+      },
+      "TAST": {
+        "accuracy": 0.7617,
+        "macro_f1": 0.718
+      },
+      "TAST-BN": {
+        "accuracy": 0.7585,
+        "macro_f1": 0.7162000000000001
+      },
+      "OFTTA": {
+        "accuracy": 0.7464,
+        "macro_f1": 0.7031000000000001
+      }
+    },
+    "S3": {
+      "ERM": {
+        "accuracy": 0.7021,
+        "macro_f1": 0.5932999999999999
+      },
+      "BN": {
+        "accuracy": 0.7059000000000001,
+        "macro_f1": 0.6024
+      },
+      "T3A": {
+        "accuracy": 0.7172,
+        "macro_f1": 0.647
+      },
+      "TENT": {
+        "accuracy": 0.7008,
+        "macro_f1": 0.5892000000000001
+      },
+      "PL": {
+        "accuracy": 0.7079000000000001,
+        "macro_f1": 0.6022
+      },
+      "SHOT": {
+        "accuracy": 0.7117,
+        "macro_f1": 0.6139
+      },
+      "SAR": {
+        "accuracy": 0.7062999999999999,
+        "macro_f1": 0.6028
+      },
+      "TAST": {
+        "accuracy": 0.7303000000000001,
+        "macro_f1": 0.6604000000000001
+      },
+      "TAST-BN": {
+        "accuracy": 0.727,
+        "macro_f1": 0.6566
+      },
+      "OFTTA": {
+        "accuracy": 0.7189,
+        "macro_f1": 0.6489
+      }
+    },
+    "S4": {
+      "ERM": {
+        "accuracy": 0.8033,
+        "macro_f1": 0.7563
+      },
+      "BN": {
+        "accuracy": 0.8105,
+        "macro_f1": 0.7654000000000001
+      },
+      "T3A": {
+        "accuracy": 0.8084,
+        "macro_f1": 0.7709
+      },
+      "TENT": {
+        "accuracy": 0.8117,
+        "macro_f1": 0.7658
+      },
+      "PL": {
+        "accuracy": 0.8127,
+        "macro_f1": 0.767
+      },
+      "SHOT": {
+        "accuracy": 0.8109999999999999,
+        "macro_f1": 0.7659
+      },
+      "SAR": {
+        "accuracy": 0.8107,
+        "macro_f1": 0.7658
+      },
+      "TAST": {
+        "accuracy": 0.8112999999999999,
+        "macro_f1": 0.7741
+      },
+      "TAST-BN": {
+        "accuracy": 0.8173999999999999,
+        "macro_f1": 0.7766
+      },
+      "OFTTA": {
+        "accuracy": 0.8123999999999999,
+        "macro_f1": 0.7739
+      }
+    }
+  },
+  "unimib": {
+    "1": {
+      "ERM": {
+        "accuracy": 0.6042000000000001,
+        "macro_f1": 0.4757
+      },
+      "BN": {
+        "accuracy": 0.6597,
+        "macro_f1": 0.5144
+      },
+      "T3A": {
+        "accuracy": 0.6172,
+        "macro_f1": 0.4972
+      },
+      "TENT": {
+        "accuracy": 0.6493000000000001,
+        "macro_f1": 0.4986
+      },
+      "PL": {
+        "accuracy": 0.6606000000000001,
+        "macro_f1": 0.5151
+      },
+      "SHOT": {
+        "accuracy": 0.6614,
+        "macro_f1": 0.5153
+      },
+      "SAR": {
+        "accuracy": 0.6606000000000001,
+        "macro_f1": 0.515
+      },
+      "TAST": {
+        "accuracy": 0.6293,
+        "macro_f1": 0.48200000000000004
+      },
+      "TAST-BN": {
+        "accuracy": 0.6806,
+        "macro_f1": 0.5231
+      },
+      "OFTTA": {
+        "accuracy": 0.6811,
+        "macro_f1": 0.5445
+      }
+    },
+    "2": {
+      "ERM": {
+        "accuracy": 0.6639,
+        "macro_f1": 0.5722
+      },
+      "BN": {
+        "accuracy": 0.6964,
+        "macro_f1": 0.589
+      },
+      "T3A": {
+        "accuracy": 0.6684,
+        "macro_f1": 0.6307
+      },
+      "TENT": {
+        "accuracy": 0.7016,
+        "macro_f1": 0.5974
+      },
+      "PL": {
+        "accuracy": 0.6970000000000001,
+        "macro_f1": 0.5899
+      },
+      "SHOT": {
+        "accuracy": 0.6987000000000001,
+        "macro_f1": 0.5935
+      },
+      "SAR": {
+        "accuracy": 0.6964,
+        "macro_f1": 0.5891
+      },
+      "TAST": {
+        "accuracy": 0.6940999999999999,
+        "macro_f1": 0.6026
+      },
+      "TAST-BN": {
+        "accuracy": 0.7312000000000001,
+        "macro_f1": 0.6644
+      },
+      "OFTTA": {
+        "accuracy": 0.7376,
+        "macro_f1": 0.6696
+      }
+    },
+    "3": {
+      "ERM": {
+        "accuracy": 0.7565999999999999,
+        "macro_f1": 0.5679
+      },
+      "BN": {
+        "accuracy": 0.7533,
+        "macro_f1": 0.556
+      },
+      "T3A": {
+        "accuracy": 0.8048000000000001,
+        "macro_f1": 0.6264
+      },
+      "TENT": {
+        "accuracy": 0.7587999999999999,
+        "macro_f1": 0.5603
+      },
+      "PL": {
+        "accuracy": 0.7522,
+        "macro_f1": 0.5553
+      },
+      "SHOT": {
+        "accuracy": 0.7533,
+        "macro_f1": 0.5561
+      },
+      "SAR": {
+        "accuracy": 0.7533,
+        "macro_f1": 0.556
+      },
+      "TAST": {
+        "accuracy": 0.7948999999999999,
+        "macro_f1": 0.5811
+      },
+      "TAST-BN": {
+        "accuracy": 0.7714,
+        "macro_f1": 0.5843
+      },
+      "OFTTA": {
+        "accuracy": 0.8026000000000001,
+        "macro_f1": 0.6178
+      }
+    },
+    "5": {
+      "ERM": {
+        "accuracy": 0.4163,
+        "macro_f1": 0.2853
+      },
+      "BN": {
+        "accuracy": 0.4183,
+        "macro_f1": 0.2493
+      },
+      "T3A": {
+        "accuracy": 0.4183,
+        "macro_f1": 0.2937
+      },
+      "TENT": {
+        "accuracy": 0.4228,
+        "macro_f1": 0.24789999999999998
+      },
+      "PL": {
+        "accuracy": 0.4183,
+        "macro_f1": 0.2492
+      },
+      "SHOT": {
+        "accuracy": 0.4183,
+        "macro_f1": 0.2507
+      },
+      "SAR": {
+        "accuracy": 0.4128,
+        "macro_f1": 0.2443
+      },
+      "TAST": {
+        "accuracy": 0.41950000000000004,
+        "macro_f1": 0.29100000000000004
+      },
+      "TAST-BN": {
+        "accuracy": 0.42,
+        "macro_f1": 0.2844
+      },
+      "OFTTA": {
+        "accuracy": 0.45299999999999996,
+        "macro_f1": 0.28300000000000003
+      }
+    }
+  }
+}
