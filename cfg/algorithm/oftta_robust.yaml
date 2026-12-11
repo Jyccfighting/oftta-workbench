@@ -1,0 +1,5 @@
+adaption: oftta
+filter_K: 25
+temporal_stats: true
+prototype_guard: true
+fault_guard: true

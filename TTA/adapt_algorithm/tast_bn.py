@@ -93,20 +93,19 @@ def get_num_classes(args):
     return num_classes
 
 
-@torch.enable_grad()  # ensure grads in possible no grad context for testing
+@torch.no_grad()
 def forward_and_adapt(self, x, model, classifier, optimizer):
     """Forward and adapt model on batch of data.
 
     Measure entropy of the model prediction, take gradients, and update params.
     """
 
-    output = model(x)
-    p_supports = self.model(x)
+    p_supports = model(x)
 
-    if isinstance(output, tuple):
+    if isinstance(p_supports, tuple):
         p_supports, _ = p_supports
-        yhat = torch.nn.functional.one_hot(p_supports.argmax(1), num_classes=self.num_classes).float()
-        ent = softmax_entropy(p_supports)
+    yhat = torch.nn.functional.one_hot(p_supports.argmax(1), num_classes=self.num_classes).float()
+    ent = softmax_entropy(p_supports)
 
 
     if self.supports is None:
@@ -216,14 +215,15 @@ def select_supports(self):
     ent_s = self.ent
     y_hat = self.labels.argmax(dim=1).long()
     filter_K = self.filter_K
+    all_indices = torch.arange(len(ent_s), device=ent_s.device)
     if filter_K == -1:
-        indices = torch.LongTensor(list(range(len(ent_s))))
+        indices = all_indices
     else:
         indices = []
-        indices1 = torch.LongTensor(list(range(len(ent_s))))
         for i in range(self.num_classes):
-            _, indices2 = torch.sort(ent_s[y_hat == i])
-            indices.append(indices1[y_hat == i][indices2][:filter_K])
+            class_mask = y_hat == i
+            sorted_indices = ent_s[class_mask].argsort()
+            indices.append(all_indices[class_mask][sorted_indices[:filter_K]])
         indices = torch.cat(indices)
 
     self.supports = self.supports[indices]
