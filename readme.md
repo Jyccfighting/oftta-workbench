@@ -1,43 +1,50 @@
-## Optimization-Free Test-Time Adaptation for Cross-Person Activity Recognition [IMWUT/UbiComp 2024]
+# OFTTA 跨人活动识别实验工作台
 
-This is the official implementation for "Optimization-Free Test-Time Adaptation for Cross-Person Activity Recognition".
-#### Installation:
-Please create and activate the following conda envrionment.
+OFTTA（无需优化的测试时适应）用于识别不同受试者的活动。评估时，先用其他受试者的数据训练模型，再把一名未参与训练的受试者留作测试对象。本项目基于 [OFTTA 论文的官方实现](https://github.com/Claydon-Wang/OFTTA)，集成了[实验工作台](https://github.com/CelestiaYu/oftta-workbench)和四项扩展。 [原论文（IMWUT/UbiComp 2024）](https://arxiv.org/abs/2310.18562)
+
+## 安装原版复现环境
+
+在项目根目录运行以下命令。Conda 解析依赖可能需要几分钟。
+
 ```bash
-# It may take several minutes for conda to solve the environment
 conda create -y -n oftta python=3.9
 conda activate oftta
-pip install -r requirements.txt 
+pip install -r requirements.txt
 ```
 
-#### HAR Dataset
-Three datasets (UCI-HAR, Opportunity, and UniMiB-SHAR) are utilized in the experiments. The pre-processed outcome can be downloaded from [here](https://drive.google.com/drive/folders/1Y8jLalh2IFCf0lcG8bivTpTylbkdeoNr?usp=sharing). The datasets is adopt from [GILE](https://github.com/Hangwei12358/cross-person-HAR). Please save datasets under folder `./data`. 
+## 准备数据和模型
 
-#### Pre-trained Model
-Since test-time adaptation needs pre-trained on source domains. We provide our used model in Table 4. You can download the model from [here](https://drive.google.com/drive/folders/1_GR6W0va5kd25aU2n21myKfhTY17V3F3?usp=share_link). Please save datasets under folder `./ckpt`. If you want to train your model from scratch, you can refer to code for [generalizable HAR](https://github.com/Claydon-Wang/DG_HAR). 
+| 所需文件 | 放置位置 |
+| --- | --- |
+| [预处理后的 UCI-HAR、Opportunity 和 UniMiB-SHAR 数据集](https://drive.google.com/drive/folders/1Y8jLalh2IFCf0lcG8bivTpTylbkdeoNr?usp=sharing) | `data/` |
+| [论文表 4 使用的预训练模型权重](https://drive.google.com/drive/folders/1_GR6W0va5kd25aU2n21myKfhTY17V3F3?usp=share_link) | `ckpt/` |
 
-#### Reproduce our results
-To reproduce the leave-one-out adaptation results in Table 4, you just need:
+数据预处理沿用 [GILE](https://github.com/Hangwei12358/cross-person-HAR)。用上述权重就可以运行原版复现和工作台。如需从头训练，可参考 [DG_HAR](https://github.com/Claydon-Wang/DG_HAR)。
+
+## 复现论文实验
+
+在项目根目录运行作者提供的脚本，执行论文表 4 对应的留一受试者适应实验。
+
 ```bash
 bash adapt.sh
 ```
-You can get the all results in Table 4. 
 
-#### OFTTA extensions
+## 使用实验工作台
 
-See the [innovation notes and ablation commands](docs/oftta-innovations.md) for temporal normalization, guarded prototype updates, and sensor-fault protection.
+工作台可通过本地网页或命令行运行基线和四项扩展，直接读取 `data/` 和 `ckpt/` 中已有的数据和权重。启动步骤和命令行参数见[工作台使用说明](docs/oftta-workbench.md)。
 
-The [OFTTA workbench](docs/oftta-workbench.md) runs the original baselines and the four extensions through a local web interface or CLI. It can use the datasets and checkpoints already under `data/` and `ckpt/`.
+四项扩展分别是时间相关归一化、传感器故障保护、跨批图纠错和佩戴方向校准。前三项支持上述三个数据集，佩戴方向校准支持 UCI-HAR。详见[四项优化的入门说明](docs/oftta-innovations-beginner.md)和[实验记录及消融命令](docs/oftta-innovations.md)。
 
-#### Supported algorithms
-We support all the TTA algorithms used in the paper. Feel free to adopt them on other types of dataset.
+## 支持的测试时适应算法
 
-| Title                                                                                                                            | Venue | 
-|:-------------------------------------------------------------------------------------------------------------------------------- |:-----:|
-| PL: [Pseudo-label: The simple and efficient semi-supervised learning method for deep neural networks](https://www.researchgate.net/publication/280581078_Pseudo-Label_The_Simple_and_Efficient_Semi-Supervised_Learning_Method_for_Deep_Neural_Networks)                          | ICML Workshop 2013   | 
-| SHOT: [Do We Really Need to Access the Source Data? Source Hypothesis Transfer for Unsupervised Domain Adaptation](https://arxiv.org/abs/2002.08546)   | ICML 2020    | 
-|BN: [Improving robustness against common corruptions by covariate shift adaptation](https://arxiv.org/abs/2006.16971) | NeurIPS 2020  |                                                                                           |
-| TENT: [Tent: Fully test-time adaptation by entropy minimization](https://openreview.net/forum?id=uXl3bZLkr3c)   | ICLR 2021  |
-|T3A: [Test-Time Classifier Adjustment Module for Model-Agnostic Domain Generalization](https://openreview.net/forum?id=e_yvNqkJKAW)   | NeurIPS 2021                | 
-|TAST: [ Test-time Adaptation via Self-training with Nearest Neighbor information](https://arxiv.org/abs/2207.10792)   | ICLR 2023     |
-|SAR: [ Towards Stable Test-time Adaptation in Dynamic Wild World ](https://openreview.net/forum?id=g2YraF75Tj)   | ICLR 2023    |
+项目包含论文对照实验使用的测试时适应方法。
+
+| 方法 | 论文 | 会议 |
+| --- | --- | --- |
+| PL | [伪标签：一种面向深度神经网络的简单高效半监督学习方法](https://www.researchgate.net/publication/280581078_Pseudo-Label_The_Simple_and_Efficient_Semi-Supervised_Learning_Method_for_Deep_Neural_Networks) | ICML 研讨会 2013 |
+| SHOT | [源假设迁移：无需访问源数据的无监督域适应](https://arxiv.org/abs/2002.08546) | ICML 2020 |
+| BN | [通过协变量偏移适应提升模型对常见数据损坏的鲁棒性](https://arxiv.org/abs/2006.16971) | NeurIPS 2020 |
+| TENT | [通过熵最小化进行完全测试时适应](https://openreview.net/forum?id=uXl3bZLkr3c) | ICLR 2021 |
+| T3A | [用于模型无关域泛化的测试时分类器调整模块](https://openreview.net/forum?id=e_yvNqkJKAW) | NeurIPS 2021 |
+| TAST | [利用近邻信息和自训练进行测试时适应](https://arxiv.org/abs/2207.10792) | ICLR 2023 |
+| SAR | [面向真实动态环境的稳定测试时适应](https://openreview.net/forum?id=g2YraF75Tj) | ICLR 2023 |
